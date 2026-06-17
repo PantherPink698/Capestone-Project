@@ -69,7 +69,7 @@ df['rolling_fraud_rate'] = (
     .fillna(0)
 )
 Final Feature Set: 32 features (V1-V28 + 4 engineered features)
-
+```
 5. Methodology
 
 Data Split: 80/20 time-based split (chronological order preserved)
