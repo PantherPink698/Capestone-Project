@@ -70,7 +70,7 @@ df['rolling_fraud_rate'] = (
 )
 Final Feature Set: 32 features (V1-V28 + 4 engineered features)
 ```
-5. Methodology
+## 5. Methodology
 
 Data Split: 80/20 time-based split (chronological order preserved)
 Class Imbalance: SMOTE (Synthetic Minority Over-sampling Technique) applied only on training data
@@ -78,10 +78,11 @@ Scaling: StandardScaler
 Model: Ensemble learning using Random Forest
 
 
-6. Model Architecture
+## 6. Model Architecture
 Model: RandomForestClassifier
 Pipeline:
-Pythonfrom sklearn.pipeline import Pipeline
+```python
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
 model = Pipeline([
@@ -95,7 +96,8 @@ model = Pipeline([
         n_jobs=-1
     ))
 ])
-Why Random Forest?
+```
+### Why Random Forest?
 
 Robust to overfitting
 Handles high-dimensional data well
@@ -103,7 +105,7 @@ Good interpretability via feature importance
 Works effectively with SMOTE
 
 
-7. Training Pipeline
+## 7. Training Pipeline
 
 Load data → Clean column names
 Feature Engineering
@@ -114,7 +116,7 @@ Predict probabilities on test set
 Dynamic Thresholding using percentiles
 
 
-8. Streamlit Application
+## 8. Streamlit Application
 The web app includes 5 tabs:
 
 Overview: KPIs + Visualizations
@@ -125,7 +127,7 @@ Predict: Live transaction scoring
 
 Caching: @st.cache_resource for fast reloads
 
-9. Results & Evaluation
+## 9. Results & Evaluation
 Key Metrics:
 
 ROC-AUC
@@ -134,14 +136,14 @@ Fraud Detection Rate
 Net Cost Savings (custom business metric)
 
 
-10. Business Impact
+## 10. Business Impact
 
 Significant reduction in fraud losses
 Clear ROI through cost-benefit analysis
 Actionable decisions for operations team
 
 
-11. Limitations & Future Work
+## 11. Limitations & Future Work
 Limitations:
 
 Black-box nature of Random Forest
